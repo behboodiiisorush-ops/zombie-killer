@@ -11,8 +11,8 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Zombie Killer</title>
-  <script type="module" crossorigin src="./assets/index-CpGf2Nqc.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B_DhmOKr.css">
+  <script type="module" crossorigin src="./assets/index-CpioV_T1.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CFCdK0GR.css">
 </head>
 <body>
 <video id="cam" playsinline muted autoplay></video>
@@ -33,10 +33,12 @@
     <button id="reloadBtn" aria-label="خشاب">⟳</button>
     <div><b id="ammo">12</b><span id="ammoMax">/12</span><small id="wName">کُلت</small></div>
   </div>
+  <button id="scopeBtn" hidden aria-label="دوربین اسنایپر">🔭</button>
   <div id="handTag" hidden>✋ دست: <b id="handState">…</b></div>
   <button id="pauseBtn" aria-label="توقف">❚❚</button>
 </div>
 
+<div id="scope" hidden><div class="ret"></div></div>
 <div id="banner"></div>
 <div id="hurt"></div>
 <div id="flash"></div>
@@ -50,10 +52,14 @@
   <div class="btns">
     <button id="playAR" class="big" disabled>📷 شروع — دوربین گوشی باز میشه</button>
   </div>
+  <div class="modes" role="radiogroup" aria-label="حالت بازی">
+    <label><input type="radio" name="pmode" value="still" checked><span>🧍 درجا<small>زامبی‌ها فقط از روبه‌رو میان</small></span></label>
+    <label><input type="radio" name="pmode" value="spin"><span>🔄 چرخشی<small>از همه طرف، حتی پشت سرت</small></span></label>
+  </div>
   <label class="toggle"><input type="checkbox" id="useHand"> <span>✋🔫 شلیک با دست (انگشت اشاره نشونه، شست شلیک)</span></label>
   <p class="best">بهترین امتیاز: <b id="best">0</b></p>
   <p class="best"><a href="privacy.html" style="color:#aaa;font-size:12px">حریم خصوصی / Privacy</a></p>
-  <p class="help small">لمس صفحه = شلیک · نگه داشتن با تفنگ خودکار = رگبار · ⟳ = خشاب · ۱/۲/۳ = عوض کردن اسلحه</p>
+  <p class="help small">لمس صفحه = شلیک · نگه داشتن با تفنگ خودکار = رگبار · ⟳ = خشاب · ۱/۲/۳/۴ = عوض کردن اسلحه · 🔭 = دوربین اسنایپر</p>
 </section>
 
 <section id="camErr" class="screen" hidden>
