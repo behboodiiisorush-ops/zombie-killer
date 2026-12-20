@@ -11,8 +11,8 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Zombie Killer</title>
-  <script type="module" crossorigin src="./assets/index-dyi_7hJB.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DsyXWwaG.css">
+  <script type="module" crossorigin src="./assets/index-C94YZRFM.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dvh4pxlj.css">
 </head>
 <body>
 <video id="cam" playsinline muted autoplay></video>
@@ -52,8 +52,12 @@
   <p class="tag" data-en="Zombies come into your own room, through your phone camera! Turn around with your phone and take them down.">زامبی‌ها توی اتاق خودت، از توی دوربین گوشیت میان! گوشی رو دورت بچرخون و بکششون.</p>
   <div class="loadbar"><div id="loadFill"></div></div>
   <p id="loadTxt" class="small" data-en="Getting the zombies ready…">در حال آماده‌سازی زامبی‌ها…</p>
+  <p id="kingLine" class="king" hidden></p>
+  <label class="field nick"><span data-en="Nickname — to save your record">اسم مستعار — برای ثبت رکوردت</span><input id="nick" maxlength="14" autocomplete="nickname" placeholder="مثلاً شکارچی" data-en-ph="e.g. Hunter"></label>
+  <p id="nickNote" class="small dim" data-en="Without a nickname your record is not saved.">بدون اسم مستعار رکوردت ثبت نمیشه.</p>
   <div class="btns">
     <button id="playAR" class="big" disabled data-en="📷 Start — opens the phone camera">📷 شروع — دوربین گوشی باز میشه</button>
+    <button id="boardBtn" class="big alt" data-en="🏆 World records">🏆 جدول رکوردها</button>
     <button id="mpBtn" class="big alt" disabled data-en="👥 Multiplayer (with friends outside)">👥 چند نفره (با دوستات توی کوچه)</button>
   </div>
   <div class="modes" role="radiogroup" aria-label="حالت بازی" data-en-aria="Play mode">
@@ -90,6 +94,14 @@
   <button id="lobbyLeave" class="link" data-en="Leave the room">خروج از اتاق</button>
 </section>
 
+<section id="board" class="screen" hidden>
+  <h2 data-en="🏆 World records">🏆 جدول رکوردها</h2>
+  <p class="small dim" data-en="👑 king · 🥈 silver · 🥉 bronze">👑 پادشاه · 🥈 نقره · 🥉 برنز</p>
+  <ol id="boardList" aria-live="polite"></ol>
+  <p id="boardMsg" class="small"></p>
+  <button id="boardBack" class="big" data-en="← Back">← برگشت</button>
+</section>
+
 <section id="camErr" class="screen" hidden>
   <h2 class="red" data-en="The camera did not open">دوربین باز نشد</h2>
   <p data-en="This game is played through the phone camera.<br>When asked, tap «Allow» for the camera.<br>If you refused before: browser settings → site permissions → camera → allow.">این بازی فقط با دوربین گوشی بازی میشه.<br>وقتی پرسید، «اجازه بده / Allow» رو برای دوربین بزن.<br>اگه قبلاً رد کردی: تنظیمات مرورگر ← مجوزهای سایت ← دوربین ← اجازه.</p>
@@ -108,6 +120,7 @@
   <p data-en='Survived to wave <b id="finalWave">1</b> · killed <b id="finalKills">0</b> zombies'>تا موج <b id="finalWave">1</b> زنده موندی · <b id="finalKills">0</b> زامبی کشتی</p>
   <p class="best" data-en='Best: <b id="best2">0</b>'>بهترین: <b id="best2">0</b></p>
   <ol id="overTeam" hidden></ol>
+  <p id="overRank" class="rank"></p>
   <button id="again" class="big">دوباره</button>
   <button id="toMenu" class="big alt" data-en="Menu">منو</button>
 </section>
