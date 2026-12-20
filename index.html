@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#120406">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>Zombie Killer</title>
+  <script type="module" crossorigin src="./assets/index-CAqLhSRt.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B_DhmOKr.css">
+</head>
+<body>
+<video id="cam" playsinline muted autoplay></video>
+<canvas id="gl"></canvas>
+
+<div id="hud" hidden>
+  <div class="top">
+    <div class="stat"><span class="lbl">امتیاز</span><b id="score">0</b></div>
+    <div class="wave" id="waveLbl">موج ۱</div>
+    <div class="stat"><span class="lbl">زامبی</span><b id="left">0</b></div>
+  </div>
+  <div class="hp"><div id="hpBar"></div></div>
+  <div id="combo"></div>
+  <div id="xhair"><i></i><i></i><i></i><i></i><b></b></div>
+  <canvas id="radar" width="200" height="200"></canvas>
+  <div class="weapons" id="weapons"></div>
+  <div class="ammo">
+    <button id="reloadBtn" aria-label="خشاب">⟳</button>
+    <div><b id="ammo">12</b><span id="ammoMax">/12</span><small id="wName">کُلت</small></div>
+  </div>
+  <div id="handTag" hidden>✋ دست: <b id="handState">…</b></div>
+  <button id="pauseBtn" aria-label="توقف">❚❚</button>
+</div>
+
+<div id="banner"></div>
+<div id="hurt"></div>
+<div id="flash"></div>
+
+<section id="menu" class="screen">
+  <img src="logo.png" class="logo" alt="">
+  <h1>ZOMBIE<br><span>KILLER</span></h1>
+  <p class="tag">زامبی‌ها توی اتاق خودت، از توی دوربین گوشیت میان! گوشی رو دورت بچرخون و بکششون.</p>
+  <div class="loadbar"><div id="loadFill"></div></div>
+  <p id="loadTxt" class="small">در حال آماده‌سازی زامبی‌ها…</p>
+  <div class="btns">
+    <button id="playAR" class="big" disabled>📷 شروع — دوربین گوشی باز میشه</button>
+  </div>
+  <label class="toggle"><input type="checkbox" id="useHand"> <span>✋🔫 شلیک با دست (انگشت اشاره نشونه، شست شلیک)</span></label>
+  <p class="best">بهترین امتیاز: <b id="best">0</b></p>
+  <p class="help small">لمس صفحه = شلیک · نگه داشتن با تفنگ خودکار = رگبار · ⟳ = خشاب · ۱/۲/۳ = عوض کردن اسلحه</p>
+</section>
+
+<section id="camErr" class="screen" hidden>
+  <h2 class="red">دوربین باز نشد</h2>
+  <p>این بازی فقط با دوربین گوشی بازی میشه.<br>وقتی پرسید، «اجازه بده / Allow» رو برای دوربین بزن.<br>اگه قبلاً رد کردی: تنظیمات مرورگر ← مجوزهای سایت ← دوربین ← اجازه.</p>
+  <button id="camRetry" class="big">دوباره امتحان کن</button>
+</section>
+
+<section id="paused" class="screen" hidden>
+  <h2>توقف</h2>
+  <button id="resume" class="big">ادامه</button>
+  <button id="quit" class="big alt">خروج</button>
+</section>
+
+<section id="over" class="screen" hidden>
+  <h2 class="red">خوردنت!</h2>
+  <p class="final">امتیاز: <b id="finalScore">0</b></p>
+  <p>تا موج <b id="finalWave">1</b> زنده موندی · <b id="finalKills">0</b> زامبی کشتی</p>
+  <p class="best">بهترین: <b id="best2">0</b></p>
+  <button id="again" class="big">دوباره</button>
+  <button id="toMenu" class="big alt">منو</button>
+</section>
+
+<div id="sig">AN ORIGINAL PRODUCTION BY AGETOBUDI STUDIO</div>
+</body>
+</html>
