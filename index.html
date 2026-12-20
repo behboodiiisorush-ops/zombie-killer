@@ -11,8 +11,8 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Zombie Killer</title>
-  <script type="module" crossorigin src="./assets/index-D5Ccya6Q.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CvCrappq.css">
+  <script type="module" crossorigin src="./assets/index-DGgXJt-T.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DiOF2VpA.css">
 </head>
 <body>
 <video id="cam" playsinline muted autoplay></video>
@@ -66,6 +66,7 @@
   <div class="btns">
     <button id="playAR" class="big" disabled data-en="📷 Start — opens the phone camera">📷 شروع — دوربین گوشی باز میشه</button>
     <button id="boardBtn" class="big alt" data-en="🏆 World records">🏆 جدول رکوردها</button>
+    <div class="row2"><button id="passBtn" class="big alt gold"><span data-en="🎖️ Season pass">🎖️ پاس فصل</span><i id="passDot" hidden></i></button><button id="armBtn" class="big alt" data-en="🔫 Armory">🔫 اسلحه‌خانه</button></div>
     <button id="mpBtn" class="big alt" disabled data-en="👥 Multiplayer (with friends outside)">👥 چند نفره (با دوستات توی کوچه)</button>
   </div>
   <div class="modes" role="radiogroup" aria-label="حالت بازی" data-en-aria="Play mode">
@@ -73,6 +74,7 @@
     <label><input type="radio" name="pmode" value="spin"><span data-en="🔄 All around<small>From every side, even behind you</small>">🔄 چرخشی<small>از همه طرف، حتی پشت سرت</small></span></label>
   </div>
   <label class="toggle"><input type="checkbox" id="useHand"> <span data-en="✋🔫 Shoot with your hand (index finger aims, thumb fires)">✋🔫 شلیک با دست (انگشت اشاره نشونه، شست شلیک)</span></label>
+  <p class="coins">💀 <b id="coinN">0</b> <span id="titleLine"></span></p>
   <p class="best" data-en='Best score: <b id="best">0</b>'>بهترین امتیاز: <b id="best">0</b></p>
   <div class="lang" role="group" aria-label="Language / زبان"><button type="button" data-lang="fa">فارسی</button><button type="button" data-lang="en">English</button></div>
   <p class="best"><a href="privacy.html" style="color:#aaa;font-size:12px">حریم خصوصی / Privacy</a></p>
@@ -112,6 +114,32 @@
   <button id="boardBack" class="big" data-en="← Back">← برگشت</button>
 </section>
 
+<section id="pass" class="screen passs" hidden>
+  <div class="phead">
+    <button id="passBack" class="pback" aria-label="برگشت" data-en-aria="Back">‹</button>
+    <div class="ptitle"><small id="seasonName"></small><h2 data-en="ZOMBIE PASS">پاس زامبی‌کش</h2></div>
+    <button id="claimAll" class="claim" data-en="CLAIM ALL">دریافت همه</button>
+  </div>
+  <div class="pxp"><b id="pTier"></b><div class="bar"><i id="pBar"></i></div><span id="pXp"></span></div>
+  <div class="ptrack">
+    <div class="plabels"><div class="lf">🆓<small data-en="FREE">رایگان</small></div><div class="le">👑<small data-en="ELITE">ویژه</small></div></div>
+    <div id="pScroll" class="pscroll"></div>
+  </div>
+  <button id="eliteBtn" class="big gold" data-en="👑 Unlock Elite — coming soon in the Google Play app">👑 باز کردن ردیف ویژه — به‌زودی در اپ Google Play</button>
+  <p id="passMsg" class="small" role="status"></p>
+</section>
+
+<section id="armory" class="screen" hidden>
+  <h2 data-en="🔫 Armory">🔫 اسلحه‌خانه</h2>
+  <p class="coins">💀 <b id="coinN2">0</b></p>
+  <div id="armTabs" class="armtabs" role="tablist"></div>
+  <div id="armPrev" class="armprev"></div>
+  <div id="armGrid" class="armgrid"></div>
+  <p id="armMsg" class="small" role="status"></p>
+  <p class="small dim" data-en="Skins only change the look — every player has the same guns, so the records stay fair.">اسکین‌ها فقط ظاهر رو عوض می‌کنن — قدرت تفنگ‌ها برای همه یکیه تا رکوردها عادلانه بمونن.</p>
+  <button id="armBack" class="big" data-en="← Back">← برگشت</button>
+</section>
+
 <section id="camErr" class="screen" hidden>
   <h2 class="red" data-en="The camera did not open">دوربین باز نشد</h2>
   <p data-en="This game is played through the phone camera.<br>When asked, tap «Allow» for the camera.<br>If you refused before: browser settings → site permissions → camera → allow.">این بازی فقط با دوربین گوشی بازی میشه.<br>وقتی پرسید، «اجازه بده / Allow» رو برای دوربین بزن.<br>اگه قبلاً رد کردی: تنظیمات مرورگر ← مجوزهای سایت ← دوربین ← اجازه.</p>
@@ -129,6 +157,7 @@
   <p class="final" data-en='Score: <b id="finalScore">0</b>'>امتیاز: <b id="finalScore">0</b></p>
   <p data-en='Survived to wave <b id="finalWave">1</b> · killed <b id="finalKills">0</b> zombies'>تا موج <b id="finalWave">1</b> زنده موندی · <b id="finalKills">0</b> زامبی کشتی</p>
   <p class="best" data-en='Best: <b id="best2">0</b>'>بهترین: <b id="best2">0</b></p>
+  <p id="overXp" class="xpline"></p>
   <ol id="overTeam" hidden></ol>
   <p id="overRank" class="rank"></p>
   <button id="again" class="big">دوباره</button>
