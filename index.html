@@ -11,8 +11,8 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Zombie Killer</title>
-  <script type="module" crossorigin src="./assets/index-DCKXPjqb.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BnmQzzC4.css">
+  <script type="module" crossorigin src="./assets/index-TWn7Vxrt.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-k3dirFRi.css">
 </head>
 <body>
 <video id="cam" playsinline muted autoplay></video>
@@ -64,11 +64,13 @@
   <div class="loadbar"><div id="loadFill"></div></div>
   <p id="loadTxt" class="small" data-en="Getting the zombies ready…">در حال آماده‌سازی زامبی‌ها…</p>
   <p id="kingLine" class="king" hidden></p>
+  <div id="myCard" class="mycard"></div>
   <label class="field nick"><span data-en="Nickname — to save your record">اسم مستعار — برای ثبت رکوردت</span><input id="nick" maxlength="14" autocomplete="nickname" placeholder="مثلاً شکارچی" data-en-ph="e.g. Hunter"></label>
   <p id="nickNote" class="small dim" data-en="Without a nickname your record is not saved.">بدون اسم مستعار رکوردت ثبت نمیشه.</p>
   <div class="btns">
     <button id="playAR" class="big" disabled data-en="📷 Start — opens the phone camera">📷 شروع — دوربین گوشی باز میشه</button>
     <button id="boardBtn" class="big alt" data-en="🏆 World records">🏆 جدول رکوردها</button>
+    <div class="row2"><button id="storeBtn" class="big alt store"><span data-en="🛒 Store">🛒 فروشگاه</span><i id="storeDot" hidden></i></button><button id="rankBtn" class="big alt" data-en="🎖 Ranks">🎖 درجه‌ها</button></div>
     <div class="row2"><button id="passBtn" class="big alt gold"><span data-en="🎖️ Season pass">🎖️ پاس فصل</span><i id="passDot" hidden></i></button><button id="armBtn" class="big alt" data-en="🔫 Armory">🔫 اسلحه‌خانه</button></div>
     <button id="mpBtn" class="big alt" disabled data-en="👥 Multiplayer (with friends outside)">👥 چند نفره (با دوستات توی کوچه)</button>
   </div>
@@ -142,6 +144,32 @@
   <p id="armMsg" class="small" role="status"></p>
   <p class="small dim" data-en="Skins only change the look, not the power. Each gun's power is shown in its bars.">اسکین‌ها فقط ظاهر رو عوض می‌کنن، نه قدرت رو. قدرت هر تفنگ توی نوارهاش نوشته شده.</p>
   <button id="armBack" class="big" data-en="← Back">← برگشت</button>
+</section>
+
+<section id="store" class="screen" hidden>
+  <h2 data-en="🛒 Store">🛒 فروشگاه</h2>
+  <p class="coins">💀 <b id="coinN3">0</b></p>
+  <div id="offer" class="offer"></div>
+  <h3 class="sth" data-en="🎡 Free prize wheel">🎡 گردونه‌ی جایزه‌ی رایگان</h3>
+  <div class="wheelbox"><div class="wpin"></div><canvas id="wheel" width="560" height="560"></canvas></div>
+  <button id="spinBtn" class="big" data-en="🎡 Spin — free">🎡 بچرخون — رایگان</button>
+  <p id="spinMsg" class="small" role="status"></p>
+  <p id="spinOdds" class="small dim"></p>
+  <h3 class="sth" data-en="💀 Skull coin packs">💀 بسته‌های سکه</h3>
+  <div id="packs" class="packs"></div>
+  <p id="storeMsg" class="small" role="status"></p>
+  <p class="small dim" data-en="Paying with money opens in the Google Play app version. Coins only buy looks (skins); the wheel is always free.">پرداخت با پول توی نسخه‌ی اپ Google Play فعال میشه. با سکه فقط ظاهر (اسکین) می‌خری؛ گردونه همیشه رایگانه.</p>
+  <button id="storeBack" class="big" data-en="← Back">← برگشت</button>
+</section>
+
+<section id="ranks" class="screen" hidden>
+  <h2 data-en="🎖 Ranks">🎖 درجه‌ها</h2>
+  <p id="rkKills" class="coins"></p>
+  <div id="rkTabs" class="armtabs"><button data-t="ladder" data-en="Rank ladder">پله‌ی درجه‌ها</button><button data-t="cards" data-en="Name cards">کارت اسم</button></div>
+  <div id="rkBody" class="rkbody"></div>
+  <p id="rkMsg" class="small" role="status"></p>
+  <p class="small dim" data-en="Every zombie you kill counts. Each new rank gives skull coins.">هر زامبی که می‌کشی حساب میشه. هر درجه‌ی جدید سکه‌ی جایزه داره.</p>
+  <button id="rkBack" class="big" data-en="← Back">← برگشت</button>
 </section>
 
 <section id="camErr" class="screen" hidden>
