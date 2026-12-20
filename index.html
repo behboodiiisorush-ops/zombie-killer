@@ -11,12 +11,13 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Zombie Killer</title>
-  <script type="module" crossorigin src="./assets/index-iewI2XdA.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CVngM0kF.css">
+  <script type="module" crossorigin src="./assets/index-dyi_7hJB.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DsyXWwaG.css">
 </head>
 <body>
 <video id="cam" playsinline muted autoplay></video>
 <canvas id="gl"></canvas>
+<div id="nvfx" aria-hidden="true"><canvas id="nvNoise" width="160" height="90"></canvas></div>
 
 <div id="hud" hidden>
   <div class="top">
@@ -34,6 +35,7 @@
     <button id="reloadBtn" aria-label="خشاب" data-en-aria="Reload">⟳</button>
     <div><b id="ammo">12</b><span id="ammoMax">/12</span><small id="wName">کُلت</small></div>
   </div>
+  <button id="nvBtn" aria-label="دید در شب" data-en-aria="Night vision">🌙</button>
   <button id="scopeBtn" hidden aria-label="دوربین اسنایپر" data-en-aria="Sniper scope">🔭</button>
   <div id="handTag" hidden data-en='✋ Hand: <b id="handState">…</b>'>✋ دست: <b id="handState">…</b></div>
   <button id="pauseBtn" aria-label="توقف" data-en-aria="Pause">❚❚</button>
@@ -62,7 +64,7 @@
   <p class="best" data-en='Best score: <b id="best">0</b>'>بهترین امتیاز: <b id="best">0</b></p>
   <div class="lang" role="group" aria-label="Language / زبان"><button type="button" data-lang="fa">فارسی</button><button type="button" data-lang="en">English</button></div>
   <p class="best"><a href="privacy.html" style="color:#aaa;font-size:12px">حریم خصوصی / Privacy</a></p>
-  <p class="help small" data-en="Tap = shoot · hold with the rifle = full auto · ⟳ = reload · 1/2/3/4 = switch gun · 🔭 = sniper scope">لمس صفحه = شلیک · نگه داشتن با تفنگ خودکار = رگبار · ⟳ = خشاب · ۱/۲/۳/۴ = عوض کردن اسلحه · 🔭 = دوربین اسنایپر</p>
+  <p class="help small" data-en="Tap = shoot · hold with the rifle = full auto · ⟳ = reload · 1/2/3/4 = switch gun · 🔭 = sniper scope · 🌙 = night vision">لمس صفحه = شلیک · نگه داشتن با تفنگ خودکار = رگبار · ⟳ = خشاب · ۱/۲/۳/۴ = عوض کردن اسلحه · 🔭 = دوربین اسنایپر · 🌙 = دید در شب</p>
 </section>
 
 <section id="mp" class="screen" hidden>
