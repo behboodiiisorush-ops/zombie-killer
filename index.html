@@ -11,8 +11,8 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Zombie Killer</title>
-  <script type="module" crossorigin src="./assets/index-n2bO8eu6.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BOdmgk8v.css">
+  <script type="module" crossorigin src="./assets/index-D1JmKYlK.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CdPNtSpT.css">
 </head>
 <body>
 <video id="cam" playsinline muted autoplay></video>
@@ -21,6 +21,7 @@
 <div id="nvfx" aria-hidden="true"><canvas id="nvNoise" width="160" height="90"></canvas></div>
 
 <div id="hud" hidden>
+  <div id="trialPill" hidden></div>
   <div class="top">
     <div class="stat"><span class="lbl" data-en="Score">امتیاز</span><b id="score">0</b></div>
     <div class="wave" id="waveLbl">موج ۱</div>
@@ -137,8 +138,9 @@
   <div id="armTabs" class="armtabs" role="tablist"></div>
   <div id="armPrev" class="armprev"></div>
   <div id="armGrid" class="armgrid"></div>
+  <div id="armAct" class="armact"></div>
   <p id="armMsg" class="small" role="status"></p>
-  <p class="small dim" data-en="Skins only change the look — every player has the same guns, so the records stay fair.">اسکین‌ها فقط ظاهر رو عوض می‌کنن — قدرت تفنگ‌ها برای همه یکیه تا رکوردها عادلانه بمونن.</p>
+  <p class="small dim" data-en="Skins only change the look, not the power. Each gun's power is shown in its bars.">اسکین‌ها فقط ظاهر رو عوض می‌کنن، نه قدرت رو. قدرت هر تفنگ توی نوارهاش نوشته شده.</p>
   <button id="armBack" class="big" data-en="← Back">← برگشت</button>
 </section>
 
