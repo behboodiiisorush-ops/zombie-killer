@@ -11,8 +11,8 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Zombie Killer</title>
-  <script type="module" crossorigin src="./assets/index-H-R8TM-P.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C-4qgRe9.css">
+  <script type="module" crossorigin src="./assets/index-BxVY1o8t.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D-HaNlse.css">
 </head>
 <body>
 <video id="cam" playsinline muted autoplay></video>
@@ -49,43 +49,58 @@
   <button id="nadeBtn" hidden aria-label="نارنجک" data-en-aria="Grenade">💣<b id="nadeN">0</b></button>
   <button id="runBtn" aria-label="فرار به عقب" data-en-aria="Run back"><span>🏃</span><small data-en="BACK">عقب</small></button>
   <div id="handTag" hidden data-en='✋ Hand: <b id="handState">…</b>'>✋ دست: <b id="handState">…</b></div>
+  <button id="micBtn" hidden aria-label="میکروفون" data-en-aria="Microphone"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
   <button id="fireBtn" aria-label="شلیک" data-en-aria="Fire"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg></button>
   <canvas id="pvpCv" hidden></canvas>
   <div id="pvpTag" hidden></div>
   <button id="pauseBtn" aria-label="توقف" data-en-aria="Pause">❚❚</button>
 </div>
+<div id="fpvWrap" hidden><img id="fpv" alt=""><i id="fpvFlash"></i></div>
 
 <div id="scope" hidden><div class="ret"></div></div>
 <div id="banner"></div>
 <div id="hurt"></div>
 <div id="flash"></div>
 
-<section id="menu" class="screen home">
+<section id="menu" class="screen home liquid">
+  <div class="hbg" aria-hidden="true"><img src="hero2.webp" alt=""></div>
   <header class="homebar">
     <div id="myCard" class="mycard"></div>
-    <div class="wallet" title="سکه"><span aria-hidden="true">💀</span><b id="coinN">0</b></div>
-    <button id="setBtn" class="iconbtn" aria-label="تنظیمات" data-en-aria="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M21.5 12h-3M5.5 12h-3M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1M18.7 18.7l-2.1-2.1M7.4 7.4 5.3 5.3"/></svg></button>
+    <div class="wallet glassy" title="سکه"><span aria-hidden="true">💀</span><b id="coinN">0</b></div>
+    <button id="setBtn" class="orb" aria-label="تنظیمات" data-en-aria="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M21.5 12h-3M5.5 12h-3M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1M18.7 18.7l-2.1-2.1M7.4 7.4 5.3 5.3"/></svg></button>
   </header>
-  <div class="hero">
-    <img src="hero.webp" alt="" width="900" height="900">
-    <div class="brand">
+  <div class="hero2">
+    <div class="titleblob liq red morph">
       <h1 class="wordmark" data-en="ZOMBIE KILLER">زامبی‌کش</h1>
       <p class="latin" data-en="">ZOMBIE KILLER</p>
-      <p class="tag" data-en="They come into your own room, through your phone camera.">از توی دوربین گوشیت، میان توی اتاق خودت.</p>
+      <i class="beads" aria-hidden="true"></i>
     </div>
+    <svg class="claw" viewBox="0 0 60 40" aria-hidden="true"><path d="M14 38 32 4M26 39 44 6M38 38 54 10"/></svg>
+    <span class="drop d1" aria-hidden="true"></span><span class="drop d2" aria-hidden="true"></span><span class="drop d3" aria-hidden="true"></span>
   </div>
+  <p class="pill glassy tagl" data-en="Get past the fear, stay alive, wipe out the zombies!">از ترس رد شو، زنده بمون، زامبی‌ها رو نابود کن!</p>
+  <p class="pill glassy scorepill"><span aria-hidden="true">👑</span><span data-en="Your best:">بهترین امتیازت:</span> <b id="best">0</b></p>
   <div class="loadwrap"><div class="loadbar"><div id="loadFill"></div></div><p id="loadTxt" class="small" data-en="Getting the zombies ready…">در حال آماده‌سازی زامبی‌ها…</p></div>
   <p id="kingLine" class="king" hidden></p>
-  <button id="playAR" class="play" disabled>
-    <span class="pi"><svg viewBox="0 0 24 24"><path d="M3 8V5h3M18 5h3v3M21 16v3h-3M6 19H3v-3"/><circle cx="12" cy="12" r="3.2"/></svg></span>
-    <span class="pt" data-en="Play">شروع بازی</span>
-    <span class="ps" data-en="Opens the camera · zombies in your room">دوربین باز میشه · زامبی‌ها توی اتاقت</span>
-  </button>
-  <div class="modes seg" role="radiogroup" aria-label="از کدوم طرف بیان" data-en-aria="Where they come from">
-    <label><input type="radio" name="pmode" value="still" checked><span data-en="In front<small>Only from ahead</small>">روبه‌رو<small>فقط از جلو میان</small></span></label>
-    <label><input type="radio" name="pmode" value="spin"><span data-en="All around<small>Even behind you</small>">دورتادور<small>حتی از پشت سرت</small></span></label>
+  <div class="playwrap">
+    <button id="playAR" class="play liq red morph" disabled>
+      <span class="pt" data-en="Play">شروع بازی</span>
+      <span class="ps" data-en="Opens the camera · zombies in your own room">دوربین باز میشه · زامبی‌ها توی اتاق خودت</span>
+      <span class="pi orbin"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></span>
+      <i class="beads" aria-hidden="true"></i>
+    </button>
+    <button id="carryChip" class="carrychip" type="button"><span data-en="Your gun:">تفنگت:</span> <b id="carryName">کُلت</b> <small data-en="· change">· عوض کن</small></button>
+    <span class="drop d4" aria-hidden="true"></span><span class="drop d5 violet" aria-hidden="true"></span>
   </div>
-  <label class="toggle"><input type="checkbox" id="useHand"> <span data-en="Shoot with your hand (index finger aims, thumb fires)">شلیک با دست (انگشت اشاره نشونه می‌گیره، شست شلیک می‌کنه)</span></label>
+  <div class="twin">
+    <button id="modeBlob" class="liq blue morph2" type="button"><span class="ti"><svg viewBox="0 0 24 24"><path d="M3 8V5h3M18 5h3v3M21 16v3h-3M6 19H3v-3"/><circle cx="12" cy="12" r="3.2"/></svg></span><span class="tt"><b id="modeName">روبه‌رو</b><small id="modeSub">فقط از جلو میان</small></span><i class="beads" aria-hidden="true"></i></button>
+    <button id="recBlob" class="liq violet morph3" type="button"><span class="ti"><svg viewBox="0 0 24 24"><path d="M5 20v-6M10 20v-10M15 20V7M20 20V4"/></svg></span><span class="tt"><b data-en="Records">رکوردها</b><small data-en="Top scores in the world">برترین‌های دنیا</small></span><i class="beads" aria-hidden="true"></i></button>
+  </div>
+  <div class="modes seg" role="radiogroup" hidden>
+    <label><input type="radio" name="pmode" value="still" checked><span>still</span></label>
+    <label><input type="radio" name="pmode" value="spin"><span>spin</span></label>
+  </div>
+  <label class="toggle glassrow"><input type="checkbox" id="useHand"> <span data-en="Shoot with your hand (index finger aims, thumb fires)">شلیک با دست (انگشت اشاره نشونه می‌گیره، شست شلیک می‌کنه)</span></label>
   <h3 class="sect" data-en="More ways to play">حالت‌های دیگه</h3>
   <ul class="modelist">
     <li><button id="mpBtn" disabled><span class="mi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14.5 15.2a4.5 4.5 0 0 1 6 3.8"/></svg></span><span class="mt"><b data-en="With friends">با دوستات</b><small data-en="Same street, same zombies, each on their own phone">توی یه کوچه، با گوشی‌های خودتون</small></span><svg class="chev" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button></li>
@@ -93,11 +108,10 @@
     <li><button id="duelBtn" class="duel" disabled><span class="mi"><svg viewBox="0 0 24 24"><circle cx="7" cy="12" r="4"/><circle cx="17" cy="12" r="4"/><path d="M7 6v2M7 16v2M17 6v2M17 16v2"/></svg></span><span class="mt"><b data-en="People vs people">جنگ آدم‌ها</b><small data-en="Shoot your friends through the camera · last one standing wins">با دوربین به هم شلیک کنید · آخرین نفری که زنده بمونه برنده‌ست</small></span><svg class="chev" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button></li>
     <li><button class="soon" disabled><span class="mi"><svg viewBox="0 0 24 24"><rect x="9" y="10" width="6" height="4" rx="1"/><path d="M9 11 5 8M15 11l4-3M9 13l-4 3M15 13l4 3"/><path d="M2.5 8h5M16.5 8h5M2.5 16h5M16.5 16h5"/></svg></span><span class="mt"><b data-en="Drone attack">حمله‌ی پهپادها</b><small data-en="Shoot drones down from your sky · coming soon">پهپادها رو از آسمون اتاقت بزن · به‌زودی</small></span></button></li>
   </ul>
-  <p class="best" data-en='Your best score <b id="best">0</b>'>بهترین امتیازت <b id="best">0</b></p>
-  <nav class="tabbar" aria-label="منو" data-en-aria="Menu">
+  <nav class="tabbar liqbar" aria-label="منو" data-en-aria="Menu">
     <button id="armBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg><span data-en="Armory">اسلحه‌خانه</span></button>
-    <button id="storeBtn" class="store"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span data-en="Store">فروشگاه</span><i id="storeDot" hidden></i></button>
     <button id="passBtn"><svg viewBox="0 0 24 24"><path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"/><path d="M14 7v10" stroke-dasharray="2 2"/></svg><span data-en="Pass">پاس فصل</span><i id="passDot" hidden></i></button>
+    <button id="storeBtn" class="store raised"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span data-en="Store">فروشگاه</span><i id="storeDot" hidden></i></button>
     <button id="rankBtn"><svg viewBox="0 0 24 24"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"/><path d="m8 13 4-3 4 3M8 16.5l4-3 4 3"/></svg><span data-en="Ranks">درجه‌ها</span></button>
     <button id="boardBtn"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 20h8"/></svg><span data-en="Records">رکوردها</span></button>
   </nav>
@@ -120,7 +134,15 @@
   <label class="field"><span data-en="Your name">اسمت</span><input id="mpName" maxlength="12" autocomplete="nickname" placeholder="مثلاً آرین" data-en-ph="e.g. Alex"></label>
   <label class="toggle hunt"><input type="checkbox" id="mpHunt"> <span data-en="🗺️ GPS hunt in the whole city — zombie nests all over town; everyone walks wherever they like and kills them">🗺️ شکار با GPS در کل شهر — لانه‌های زامبی همه جای شهرن؛ هر کس هر جا خواست میره و می‌کشه</span></label>
   <label class="toggle hunt pvpt"><input type="checkbox" id="mpPvp"> <span data-en="🎯 People vs people — no zombies: shoot each other through the camera, hits take health, 0 health = out">🎯 جنگ آدم‌ها — بدون زامبی: با دوربین به هم شلیک کنید، هر تیر از جونتون کم می‌کنه، جون صفر = حذف</span></label>
-  <div id="shirtBox" class="shirtbox" hidden><p class="small" data-en="Your shirt colour (so the game knows who you hit)">رنگ لباست (تا بازی بفهمه به کی زدی)</p><div id="shirts" class="shirts" role="radiogroup"></div></div>
+  <div id="shirtBox" class="shirtbox" hidden>
+    <div class="pvpkind" role="radiogroup" aria-label="نوع جنگ" data-en-aria="Kind of battle">
+      <label><input type="radio" name="pk" value="ffa" checked><span data-en="👊 Everyone<small>everyone against everyone</small>">👊 همه با هم<small>هر کی به هر کی</small></span></label>
+      <label><input type="radio" name="pk" value="team"><span data-en="🔴🔵 Red vs Blue<small>two teams</small>">🔴🔵 قرمز و آبی<small>دو تیم</small></span></label>
+    </div>
+    <div id="teamPick" class="teampick" role="radiogroup" hidden>
+      <label><input type="radio" name="tm" value="0" checked><span class="tred" data-en="🔴 Red team">🔴 تیم قرمز</span></label>
+      <label><input type="radio" name="tm" value="1"><span class="tblue" data-en="🔵 Blue team">🔵 تیم آبی</span></label>
+    </div><p class="small" data-en="Your shirt colour (so the game knows who you hit)">رنگ لباست (تا بازی بفهمه به کی زدی)</p><div id="shirts" class="shirts" role="radiogroup"></div></div>
   <button id="mpCreate" class="big" data-en="🏠 Create a room">🏠 ساختن اتاق</button>
   <div class="or" data-en="or">یا</div>
   <label class="field"><span data-en="Your friend's room code">کد اتاق دوستت</span><input id="mpCode" inputmode="numeric" maxlength="5" placeholder="۵ رقم" data-en-ph="5 digits"></label>
