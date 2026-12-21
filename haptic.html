@@ -1,0 +1,15 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تست ویبره</title><style>body{font:18px system-ui;background:#111;color:#eee;padding:20px}button,label.big{display:block;width:100%;margin:14px 0;padding:18px;font-size:20px;border-radius:14px;border:0;background:#2a7;color:#fff}
+pre{white-space:pre-wrap;background:#222;padding:10px;border-radius:8px;direction:ltr;text-align:left;font-size:13px}input[switch]{transform:scale(1.8);margin:10px}</style></head><body>
+<h3>تست ویبره</h3>
+<p>۱) این کلید را با انگشت روشن/خاموش کن:</p><input type="checkbox" switch id="sw">
+<button id="b1">۲) دکمه: تیک با کلید مخفی</button>
+<button id="b2">۳) دکمه: ویبره معمولی (اندروید)</button>
+<pre id="info"></pre>
+<script>
+const info=document.getElementById('info');
+info.textContent=navigator.userAgent+'\nvibrate: '+('vibrate' in navigator)+'\nswitch support: '+('switch' in document.createElement('input'));
+function tick(){const l=document.createElement('label');l.ariaHidden='true';l.style.display='none';const i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');l.appendChild(i);document.head.appendChild(l);l.click();l.remove();}
+document.getElementById('b1').addEventListener('click',tick);
+document.getElementById('b2').addEventListener('click',()=>{info.textContent+='\nvibrate() -> '+(navigator.vibrate?navigator.vibrate(200):'none');});
+</script></body></html>
