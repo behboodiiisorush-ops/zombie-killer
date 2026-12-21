@@ -11,7 +11,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Zombie Killer</title>
-  <script type="module" crossorigin src="./assets/index-BXMANzgK.js"></script>
+  <script type="module" crossorigin src="./assets/index-e0iz2anB.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-DqcfTrdw.css">
 </head>
 <body>
@@ -25,7 +25,7 @@
   <div class="top">
     <div class="stat"><span class="lbl" data-en="Score">امتیاز</span><b id="score">0</b></div>
     <div class="wave" id="waveLbl">موج ۱</div>
-    <div class="stat"><span class="lbl" data-en="Zombies">زامبی</span><b id="left">0</b></div>
+    <div class="stat"><span class="lbl" id="leftLbl" data-en="Zombies">زامبی</span><b id="left">0</b></div>
   </div>
   <div class="hp"><div id="hpBar"></div></div>
   <button id="gyroBtn" hidden data-en="📱 Phone motion is off — tap to turn it on">📱 حرکت گوشی خاموشه — بزن تا روشن بشه</button>
@@ -110,7 +110,7 @@
     <li><button id="mpBtn" disabled><span class="mi"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14.5 15.2a4.5 4.5 0 0 1 6 3.8"/></svg></span><span class="mt"><b data-en="With friends">با دوستات</b><small data-en="Same street, same zombies, each on their own phone">توی یه کوچه، با گوشی‌های خودتون</small></span><svg class="chev" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button></li>
     <li><button id="huntBtn" class="feat" disabled><span class="mi"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.6-6-11a6 6 0 0 1 12 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg></span><span class="mt"><b data-en="City hunt (GPS)">شکار توی شهر (GPS)</b><small data-en="Zombie nests all over town: walk to them and fight">لانه‌ی زامبی‌ها همه جای شهره؛ پیاده برو سراغشون</small></span><svg class="chev" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button></li>
     <li><button id="duelBtn" class="duel" disabled><span class="mi"><svg viewBox="0 0 24 24"><circle cx="7" cy="12" r="4"/><circle cx="17" cy="12" r="4"/><path d="M7 6v2M7 16v2M17 6v2M17 16v2"/></svg></span><span class="mt"><b data-en="People vs people">جنگ آدم‌ها</b><small data-en="Shoot your friends through the camera · last one standing wins">با دوربین به هم شلیک کنید · آخرین نفری که زنده بمونه برنده‌ست</small></span><svg class="chev" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button></li>
-    <li><button class="soon" disabled><span class="mi"><svg viewBox="0 0 24 24"><rect x="9" y="10" width="6" height="4" rx="1"/><path d="M9 11 5 8M15 11l4-3M9 13l-4 3M15 13l4 3"/><path d="M2.5 8h5M16.5 8h5M2.5 16h5M16.5 16h5"/></svg></span><span class="mt"><b data-en="Drone attack">حمله‌ی پهپادها</b><small data-en="Shoot drones down from your sky · coming soon">پهپادها رو از آسمون اتاقت بزن · به‌زودی</small></span></button></li>
+    <li><button id="droneBtn" disabled><span class="mi"><svg viewBox="0 0 24 24"><rect x="9" y="10" width="6" height="4" rx="1"/><path d="M9 11 5 8M15 11l4-3M9 13l-4 3M15 13l4 3"/><path d="M2.5 8h5M16.5 8h5M2.5 16h5M16.5 16h5"/></svg></span><span class="mt"><b data-en="Drone attack">حمله‌ی پهپادها</b><small data-en="Shoot drones down from your sky">پهپادها رو از آسمون اتاقت بزن</small></span></button></li>
   </ul>
   <nav class="tabbar liqbar" aria-label="منو" data-en-aria="Menu">
     <button id="armBtn"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg><span data-en="Armory">اسلحه‌خانه</span></button>
@@ -257,9 +257,9 @@
 </section>
 
 <section id="over" class="screen" hidden>
-  <h2 class="red" data-en="You got eaten!">خوردنت!</h2>
+  <h2 class="red" id="overTitle" data-en="You got eaten!">خوردنت!</h2>
   <p class="final" data-en='Score: <b id="finalScore">0</b>'>امتیاز: <b id="finalScore">0</b></p>
-  <p data-en='Survived to wave <b id="finalWave">1</b> · killed <b id="finalKills">0</b> zombies'>تا موج <b id="finalWave">1</b> زنده موندی · <b id="finalKills">0</b> زامبی کشتی</p>
+  <p id="overLine" data-en='Survived to wave <b id="finalWave">1</b> · killed <b id="finalKills">0</b> zombies'>تا موج <b id="finalWave">1</b> زنده موندی · <b id="finalKills">0</b> زامبی کشتی</p>
   <p class="best" data-en='Best: <b id="best2">0</b>'>بهترین: <b id="best2">0</b></p>
   <p id="overXp" class="xpline"></p>
   <ol id="overTeam" hidden></ol>
