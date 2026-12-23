@@ -10,9 +10,9 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>Zombie Killer</title>
-  <script type="module" crossorigin src="./assets/index-DbAgVvyx.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BDX66INH.css">
+<title>Zombie Killer: AR with Friends</title>
+  <script type="module" crossorigin src="./assets/index-DrTMSh8b.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BF1Dsplc.css">
 </head>
 <body>
 <video id="cam" playsinline muted autoplay></video>
@@ -63,7 +63,7 @@
   <button id="practiceBtn" hidden data-en="🧟 Play zombies until the round ends<small>you stay in the group</small>">🧟 تا آخر دست زامبی بزن<small>از گروه بیرون نمیری</small></button>
   <div id="practiceTag" hidden data-en="🧟 Practice — your group is still playing">🧟 تمرین — گروهت هنوز داره بازی می‌کنه</div>
   <div id="outVeil" hidden><b data-en="💀 You are out">💀 حذف شدی</b><span data-en="Lower your phone and step out of the game area">گوشی رو پایین بیار و از محدوده‌ی بازی برو کنار</span></div>
-  <button id="pauseBtn" aria-label="توقف" data-en-aria="Pause">❚❚</button>
+  <button id="pauseBtn" aria-label="منوی بازی و خروج" data-en-aria="Game menu and exit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg></button>
 </div>
 <div id="hapBox" aria-hidden="true"></div>
 <div id="fpvFlip"><div id="fpvWrap" hidden><img id="fpv" alt=""><img id="fpvMag" alt="" hidden><img id="fpvBase" class="rigL" alt="" hidden><img id="fpvHa" class="rigL" alt="" hidden><img id="fpvHb" class="rigL" alt="" hidden><canvas id="fpvSeq" class="rigL" hidden></canvas><i id="fpvFlash"></i></div><div id="fpvS" hidden><img id="fpvSImg" alt=""><canvas id="fpvSX" hidden></canvas><i id="fpvSFlash"></i></div></div>
@@ -298,10 +298,24 @@
 </section>
 
 <section id="paused" class="screen" hidden>
-  <h2 data-en="Paused">توقف</h2>
-  <button id="resume" class="big" data-en="Resume">ادامه</button>
-  <button id="reCal" class="big alt" hidden data-en="📏 Mark the floor again">📏 دوباره کف زمین رو نشون بده</button>
-  <button id="quit" class="big alt" data-en="Quit">خروج</button>
+  <div id="pmMain" class="pm">
+    <h2 id="pmTitle"></h2>
+    <p id="pmNote" class="small"></p>
+    <button id="resume" class="big" data-en="Keep playing">ادامه‌ی بازی</button>
+    <button id="pmAgain" class="big alt" data-en="Start over">از اول شروع کن</button>
+    <button id="reCal" class="big alt" hidden data-en="📏 Mark the floor again">📏 دوباره کف زمین رو نشون بده</button>
+    <div class="setlist">
+      <button id="pmSnd" type="button" role="switch"><span data-en="All sounds">همه‌ی صداها</span><b></b></button>
+      <button id="pmVib" type="button" role="switch"><span data-en="Vibration">ویبره</span><b></b></button>
+    </div>
+    <button id="quit" class="big alt pmout">خروج از بازی</button>
+  </div>
+  <div id="pmAsk" class="pm" hidden>
+    <h2 id="pmAskT"></h2>
+    <p id="pmAskN"></p>
+    <button id="pmYes" class="big"></button>
+    <button id="pmNo" class="big alt" data-en="No, keep playing">نه، ادامه میدم</button>
+  </div>
 </section>
 
 <div id="reviveBox" hidden>
