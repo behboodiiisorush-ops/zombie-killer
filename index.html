@@ -11,8 +11,8 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <title>AR Multiplayer</title>
-  <script type="module" crossorigin src="./assets/index-Ds1rTAJN.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CpZnXgJ2.css">
+  <script type="module" crossorigin src="./assets/index-34rzDvML.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DIFoklgL.css">
 </head>
 <body>
 <video id="cam" playsinline muted autoplay></video>
@@ -76,12 +76,12 @@
 <div id="who" class="movedbox who" role="dialog" aria-modal="true" aria-labelledby="whoT" hidden><div><b id="whoT"></b><p id="whoN" role="status"></p><div id="whoMain"><button id="whoBlock" class="big" type="button"></button><button id="whoReport" class="big alt" type="button" data-en="🚩 Report">🚩 گزارش</button><div id="whoWhy" hidden></div><button id="whoClose" class="big alt" type="button" data-en="Close">بستن</button></div></div></div>
 <div id="movedBox" class="movedbox" role="alertdialog" aria-labelledby="movedT" hidden><div><b id="movedT" data-en="Your save moved to another phone">ذخیره‌ات رفت روی یک گوشی دیگه</b><p data-en="Someone entered your save code on another phone. A save works on one phone only, so the coins, items and guns are there now. If that phone is yours, all is well. If not, write down this code and enter it in the store under New phone to bring them back:">کد ذخیره‌ات روی یک گوشی دیگه وارد شده. هر ذخیره فقط روی یک گوشی کار می‌کنه، پس سکه‌ها، آیتم‌ها و تفنگ‌ها الان اونجان. اگه گوشی خودته، همه‌چی درسته. اگه نه، این کد رو یادداشت کن و توی فروشگاه، بخش «گوشی جدید؟» بزن تا برگردن:</p><b id="movedCode" class="mvc" dir="ltr"></b><button id="movedOk" class="big" type="button" data-en="OK">باشه</button></div></div>
 <div id="rules" role="dialog" aria-modal="true" aria-labelledby="rulesT" hidden><div class="rbox">
-  <h2 id="rulesT" tabindex="-1" data-en="Check your surroundings">دور و برت رو نگاه کن</h2>
+  <div class="rtop"><h2 id="rulesT" tabindex="-1" data-en="Check your surroundings">دور و برت رو نگاه کن</h2><select id="langSel" aria-label="Language / زبان"></select></div>
   <ul id="rulesList">
+    <li data-en="Flashing lights: this game can trigger epileptic seizures. If I or someone in my family has had one, I ask a doctor first. I stop if I feel unwell.">نور چشمک‌زن: این بازی ممکنه باعث حمله‌ی صرع بشه. اگه خودم یا خانواده‌ام سابقه داریم، اول از دکتر می‌پرسم. اگه حالم بد شد، بازی رو قطع می‌کنم.</li>
     <li data-en="My play area is open and well lit, away from stairs, cars, water and things that break.">جای بازیم باز و روشنه و از پله، ماشین، آب و چیزهای شکستنی دوره.</li>
     <li data-en="I am allowed to play here and the people around me know about it. I don't aim at strangers.">اینجا اجازه‌ی بازی دارم و آدم‌های دورم خبر دارن. غریبه‌ها رو نشونه نمی‌گیرم.</li>
     <li data-en="I watch where I walk. I don't run, climb, or play while driving or cycling.">حواسم به راهم هست. نمی‌دوم، از جایی بالا نمیرم و موقع رانندگی یا دوچرخه‌سواری بازی نمی‌کنم.</li>
-    <li data-en="Flashing lights: this game can trigger epileptic seizures. If I or someone in my family has had one, I ask a doctor first. I stop if I feel unwell.">نور چشمک‌زن: این بازی ممکنه باعث حمله‌ی صرع بشه. اگه خودم یا خانواده‌ام سابقه داریم، اول از دکتر می‌پرسم. اگه حالم بد شد، بازی رو قطع می‌کنم.</li>
     <li data-en="I treat other players with respect: no threats, harassment or hate.">با بازیکن‌های دیگه محترمانه حرف می‌زنم: بدون تهدید، آزار و نفرت.</li>
   </ul>
   <div class="rhand"><span data-en="I shoot with my">با این دست می‌زنم:</span><button id="okL" type="button" data-en="Left">چپ</button><button id="okR" type="button" data-en="Right">راست</button></div>
@@ -142,7 +142,7 @@
   <label class="field nick"><span data-en="Nickname, so your record is saved">اسم مستعار، تا رکوردت ثبت بشه</span><input id="nick" maxlength="14" autocomplete="nickname" placeholder="مثلاً شکارچی" data-en-ph="e.g. Hunter"></label>
   <p id="nickNote" class="small dim" data-en="Without a nickname your record is not saved.">بدون اسم مستعار رکوردت ثبت نمیشه.</p>
   <p class="small"><span id="titleLine"></span></p>
-  <div class="lang" role="group" aria-label="Language / زبان"><button type="button" data-lang="fa">فارسی</button><button type="button" data-lang="en">English</button></div>
+  <div class="lang" role="group" aria-label="Language / زبان"></div>
   <div class="handrow glassrow"><span data-en="Which hand do you play with?">با کدوم دست بازی می‌کنی؟</span>
     <button id="handL" type="button" aria-pressed="false" data-en="Left">چپ</button><button id="handR" type="button" aria-pressed="true" data-en="Right">راست</button></div>
   <div class="setlist">
