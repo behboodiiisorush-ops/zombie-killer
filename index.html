@@ -11,8 +11,8 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <title>AR Multiplayer</title>
-  <script type="module" crossorigin src="./assets/index-CIxBlgLX.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CZ2rGUpk.css">
+  <script type="module" crossorigin src="./assets/index-XDp3ub_E.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CpZnXgJ2.css">
 </head>
 <body>
 <video id="cam" playsinline muted autoplay></video>
@@ -75,18 +75,20 @@
 
 <div id="who" class="movedbox who" role="dialog" aria-modal="true" aria-labelledby="whoT" hidden><div><b id="whoT"></b><p id="whoN" role="status"></p><div id="whoMain"><button id="whoBlock" class="big" type="button"></button><button id="whoReport" class="big alt" type="button" data-en="🚩 Report">🚩 گزارش</button><div id="whoWhy" hidden></div><button id="whoClose" class="big alt" type="button" data-en="Close">بستن</button></div></div></div>
 <div id="movedBox" class="movedbox" role="alertdialog" aria-labelledby="movedT" hidden><div><b id="movedT" data-en="Your save moved to another phone">ذخیره‌ات رفت روی یک گوشی دیگه</b><p data-en="Someone entered your save code on another phone. A save works on one phone only, so the coins, items and guns are there now. If that phone is yours, all is well. If not, write down this code and enter it in the store under New phone to bring them back:">کد ذخیره‌ات روی یک گوشی دیگه وارد شده. هر ذخیره فقط روی یک گوشی کار می‌کنه، پس سکه‌ها، آیتم‌ها و تفنگ‌ها الان اونجان. اگه گوشی خودته، همه‌چی درسته. اگه نه، این کد رو یادداشت کن و توی فروشگاه، بخش «گوشی جدید؟» بزن تا برگردن:</p><b id="movedCode" class="mvc" dir="ltr"></b><button id="movedOk" class="big" type="button" data-en="OK">باشه</button></div></div>
-<section id="rules" class="screen" role="dialog" aria-modal="true" aria-labelledby="rulesT" hidden>
-  <div class="lang" role="group" aria-label="Language / زبان"><button type="button" data-lang="fa">فارسی</button><button type="button" data-lang="en">English</button></div>
-  <h2 id="rulesT" data-en="Rules of the game">قوانین بازی</h2>
-  <ul class="safelist">
-    <li data-en="🤝 Be respectful. Threats, harassment, hate and insulting people are not allowed.">🤝 به بقیه احترام بذار. تهدید، آزار، نفرت و توهین به آدم‌ها ممنوعه.</li>
-    <li data-en="📝 Your nickname is seen by others. Pick a decent one, not your full real name.">📝 اسم مستعارت رو بقیه می‌بینن. اسم مناسب بذار، نه اسم و فامیل واقعیت.</li>
-    <li data-en="🚫 Someone bothers you? Tap their name and block or report them. We can remove names and records that break the rules.">🚫 کسی اذیتت کرد؟ روی اسمش بزن و مسدودش کن یا گزارش بده. اسم و رکوردی که قانون رو بشکنه، ممکنه پاک بشه.</li>
-    <li data-en="👀 Watch where you walk: never play near cars, stairs, water or edges. Do not aim at strangers.">👀 حواست به دور و برت باشه: کنار ماشین، پله، آب یا بلندی بازی نکن. غریبه‌ها رو نشونه نگیر.</li>
+<div id="rules" role="dialog" aria-modal="true" aria-labelledby="rulesT" hidden><div class="rbox">
+  <h2 id="rulesT" tabindex="-1" data-en="Check your surroundings">دور و برت رو نگاه کن</h2>
+  <ul id="rulesList">
+    <li data-en="My play area is open and well lit, away from stairs, cars, water and things that break.">جای بازیم باز و روشنه و از پله، ماشین، آب و چیزهای شکستنی دوره.</li>
+    <li data-en="I am allowed to play here and the people around me know about it. I don't aim at strangers.">اینجا اجازه‌ی بازی دارم و آدم‌های دورم خبر دارن. غریبه‌ها رو نشونه نمی‌گیرم.</li>
+    <li data-en="I watch where I walk. I don't run, climb, or play while driving or cycling.">حواسم به راهم هست. نمی‌دوم، از جایی بالا نمیرم و موقع رانندگی یا دوچرخه‌سواری بازی نمی‌کنم.</li>
+    <li data-en="Flashing lights: this game can trigger epileptic seizures. If I or someone in my family has had one, I ask a doctor first. I stop if I feel unwell.">نور چشمک‌زن: این بازی ممکنه باعث حمله‌ی صرع بشه. اگه خودم یا خانواده‌ام سابقه داریم، اول از دکتر می‌پرسم. اگه حالم بد شد، بازی رو قطع می‌کنم.</li>
+    <li data-en="I treat other players with respect: no threats, harassment or hate.">با بازیکن‌های دیگه محترمانه حرف می‌زنم: بدون تهدید، آزار و نفرت.</li>
   </ul>
-  <button id="rulesOk" class="big" type="button" data-en="I agree">قبول دارم</button>
-  <p class="small"><a href="privacy.html" class="plink" data-en="Privacy">حریم خصوصی</a></p>
-</section>
+  <div class="rhand"><span data-en="I shoot with my">با این دست می‌زنم:</span><button id="okL" type="button" data-en="Left">چپ</button><button id="okR" type="button" data-en="Right">راست</button></div>
+  <p class="rfoot"><span data-en="By tapping “I agree” you accept the rules and confirm that you are 16 or older.">با زدن «قبول دارم» قوانین رو قبول می‌کنی و تأیید می‌کنی که ۱۶ سال یا بیشتر داری.</span><br><a href="terms.html" data-doc="terms" data-en="Rules">قوانین</a><a href="privacy.html" data-doc="privacy" data-en="Privacy">حریم خصوصی</a></p>
+  <div class="rbtn"><button id="rulesNo" type="button" data-en="Back">برگشت</button><button id="rulesOk" type="button" data-en="I agree">قبول دارم</button></div>
+</div></div>
+<div id="doc" role="dialog" aria-modal="true" aria-labelledby="docT" hidden><header><b id="docT"></b><button id="docX" type="button" data-en="Close">بستن</button></header><iframe id="docF" title="text"></iframe></div>
 <section id="menu" class="screen home liquid">
   <header class="homebar">
     <div id="myCard" class="mycard"></div>
@@ -180,7 +182,7 @@
     <p class="small sig" dir="ltr">AN ORIGINAL PRODUCTION BY AGETOBUDI STUDIO</p>
   </div>
   <p class="help small" data-en="Tap = shoot · hold with the rifle = full auto · ⟳ = reload · 1–8 = switch gun · 🔭 = sniper scope · 🌙 = night vision">لمس صفحه = شلیک · نگه داشتن با تفنگ خودکار = رگبار · ⟳ = خشاب · ۱ تا ۸ = عوض کردن اسلحه · 🔭 = دوربین اسنایپر · 🌙 = دید در شب</p>
-  <p class="small"><button id="rulesShow" type="button" class="link plink" data-en="Rules of the game">قوانین بازی</button> · <a href="privacy.html" class="plink" data-en="Privacy">حریم خصوصی</a> · <a href="credits.html" class="plink" data-en="3D model credits">سازنده‌های مدل‌ها</a></p>
+  <p class="small"><a href="terms.html" data-doc="terms" class="plink" data-en="Terms and rules">قوانین و شرایط</a> · <a href="privacy.html" data-doc="privacy" class="plink" data-en="Privacy">حریم خصوصی</a> · <a href="credits.html" class="plink" data-en="3D model credits">سازنده‌های مدل‌ها</a></p>
   <p class="small dim" data-en="Sound effects: elevenlabs.io">افکت‌های صوتی: elevenlabs.io</p>
   <button id="setBack" class="big" data-en="Done">تموم</button>
 </section>
