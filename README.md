@@ -1,4 +1,4 @@
-# Zombie Killer
+# AR Multiplayer
 
 بازی سه‌بعدی شکار زامبی با دوربین گوشی — AN ORIGINAL PRODUCTION BY AGETOBUDI STUDIO
 
