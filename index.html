@@ -11,8 +11,8 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Zombie Killer</title>
-  <script type="module" crossorigin src="./assets/index-BI1Yp5ne.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BhSYbe4-.css">
+  <script type="module" crossorigin src="./assets/index-BD8SHHXf.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CfVAzVsk.css">
 </head>
 <body>
 <video id="cam" playsinline muted autoplay></video>
@@ -130,6 +130,12 @@
   <div class="lang" role="group" aria-label="Language / زبان"><button type="button" data-lang="fa">فارسی</button><button type="button" data-lang="en">English</button></div>
   <div class="handrow glassrow"><span data-en="Which hand do you play with?">با کدوم دست بازی می‌کنی؟</span>
     <button id="handL" type="button" aria-pressed="false" data-en="Left">چپ</button><button id="handR" type="button" aria-pressed="true" data-en="Right">راست</button></div>
+  <div class="setlist">
+    <button id="setSnd" type="button" role="switch"><span data-en="All sounds">همه‌ی صداها</span><b></b></button>
+    <button id="setUi" type="button" role="switch"><span data-en="Menu sounds">صدای منو و دکمه‌ها</span><b></b></button>
+    <button id="setVib" type="button" role="switch"><span data-en="Vibration">ویبره</span><b></b></button>
+    <label class="setrange"><span data-en="Screen light">نور صفحه</span><input id="setLight" type="range" min="40" max="160" step="5"><b id="setLightN"></b></label>
+  </div>
   <h3 class="sth" data-en="Online save">ذخیره‌ی آنلاین</h3>
   <div class="cloudbox">
     <p class="small" data-en="Your coins, items, guns and outfits are saved online under your own save code. Keep it somewhere safe: with it you get everything back on a new phone. A save works on one phone only: give the code to someone and your coins and guns move to their phone and leave yours.">سکه‌ها، آیتم‌ها، تفنگ‌ها و لباس‌هات با کد ذخیره‌ی خودت آنلاین ذخیره میشن. این کد رو یه جای امن یادداشت کن: با همین کد روی گوشی جدید همه‌چیز برمی‌گرده. هر ذخیره فقط روی یک گوشی کار می‌کنه: اگه کد رو به کسی بدی، سکه‌ها و تفنگ‌هات میره روی گوشی اون و از گوشی تو پاک میشه.</p>
@@ -141,6 +147,13 @@
       <p id="cloudMsg" class="small" role="status"></p>
       <button id="cloudYes" class="big" type="button" hidden></button>
     </details>
+  </div>
+  <h3 class="sth" data-en="About us">درباره‌ی ما</h3>
+  <div class="cloudbox about">
+    <p class="small" data-en="We are a team of two who love games, new ideas and surprises. We make Zombie Killer ourselves, step by step, and add something new to it all the time.">ما یه گروه دو نفره‌ایم که عاشق بازی، ایده‌های تازه و شگفتی‌های جدیدیم. زامبی کیلر رو خودمون قدم‌به‌قدم می‌سازیم و مدام چیزهای تازه بهش اضافه می‌کنیم.</p>
+    <p class="small" data-en="Our YouTube channel has the same name, «Agetobudi». Follow us there for our films and what comes next.">کانال یوتیوبمون هم به همین اسمه: «اگه تو بودی» (Agetobudi). ما رو اون‌جا دنبال کنید تا فیلم‌ها و خبرهای تازه رو ببینید.</p>
+    <p class="small" data-en="An idea, a wish or a problem? We would love to hear it.">نظر، پیشنهاد یا مشکلی دارید؟ خوشحال میشیم با ما در میون بذارید.</p>
+    <p class="small sig" dir="ltr">AN ORIGINAL PRODUCTION BY AGETOBUDI STUDIO</p>
   </div>
   <p class="help small" data-en="Tap = shoot · hold with the rifle = full auto · ⟳ = reload · 1–8 = switch gun · 🔭 = sniper scope · 🌙 = night vision">لمس صفحه = شلیک · نگه داشتن با تفنگ خودکار = رگبار · ⟳ = خشاب · ۱ تا ۸ = عوض کردن اسلحه · 🔭 = دوربین اسنایپر · 🌙 = دید در شب</p>
   <p class="small"><a href="privacy.html" class="plink" data-en="Privacy">حریم خصوصی</a> · <a href="credits.html" class="plink" data-en="3D model credits">سازنده‌های مدل‌ها</a></p>
