@@ -11,8 +11,8 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <title>AR Multiplayer</title>
-  <script type="module" crossorigin src="./assets/index-34rzDvML.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DIFoklgL.css">
+  <script type="module" crossorigin src="./assets/index-D0uAd3-l.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-nGjyc8P1.css">
 </head>
 <body>
 <video id="cam" playsinline muted autoplay></video>
@@ -190,6 +190,7 @@
 
 <section id="mp" class="screen" hidden>
   <h2 data-en="Multiplayer">بازی چند نفره</h2>
+  <div id="invBox" hidden><b data-en="Your friend invited you">دوستت دعوتت کرده</b><span data-en="Write your name and tap Join.">اسمت رو بنویس و ورود رو بزن.</span></div>
   <p class="small" data-en="Everyone should be together in an open space (street, yard, park) with mobile internet on.">همه باید توی یه جای باز (کوچه، حیاط، پارک) کنار هم باشن و اینترنت گوشی روشن باشه.</p>
   <label class="field"><span data-en="Your name">اسمت</span><input id="mpName" maxlength="12" autocomplete="nickname" placeholder="مثلاً آرین" data-en-ph="e.g. Alex"></label>
   <label class="toggle hunt"><input type="checkbox" id="mpHunt"> <span data-en="🗺️ GPS hunt in the whole city — zombie nests all over town; everyone walks wherever they like and kills them">🗺️ شکار با GPS در کل شهر — لانه‌های زامبی همه جای شهرن؛ هر کس هر جا خواست میره و می‌کشه</span></label>
@@ -206,10 +207,18 @@
   <button id="mpCreate" class="big" data-en="🏠 Create a room">🏠 ساختن اتاق</button>
   <div class="or" data-en="or">یا</div>
   <label class="field"><span data-en="Your friend's room code">کد اتاق دوستت</span><input id="mpCode" inputmode="numeric" maxlength="10" placeholder="۸ رقم" data-en-ph="8 digits"></label>
+  <button id="mpScan" class="big alt" type="button" data-en="Scan my friend's code">اسکن کد دوستم</button>
   <button id="mpJoin" class="big alt" data-en="🔑 Join the room">🔑 ورود به اتاق</button>
   <button id="mpLast" class="big alt" hidden></button>
   <p id="mpErr" class="red small" role="alert"></p>
   <button id="mpBack" class="link" data-en="← Back">← برگشت</button>
+</section>
+
+<section id="scan" class="screen" hidden>
+  <p data-en="Point the camera at the code on your friend's phone">دوربین رو بگیر روی کد گوشی دوستت</p>
+  <div class="scanbox"><video id="scanV" playsinline muted></video></div>
+  <p id="scanMsg" class="small" role="status"></p>
+  <button id="scanBack" class="big alt" data-en="← Back">← برگشت</button>
 </section>
 
 <section id="handAsk" class="screen" hidden>
@@ -231,7 +240,8 @@
 <section id="lobby" class="screen glass" hidden>
   <p class="small" data-en="Room code">کد اتاق</p>
   <div id="lobbyCode" class="code">-----</div>
-  <p id="lobbyTell" class="small" data-en="Tell your friends this code">این کد رو به دوستات بگو</p>
+  <div id="lobbyQr" hidden></div>
+  <p id="lobbyTell" class="small" data-en="Friends next to you: scan this with the phone camera. Others: type the number.">دوستای کنارت با دوربین گوشی اینو اسکن کنن. بقیه عدد رو وارد کنن.</p>
   <ul id="lobbyList" aria-live="polite"></ul>
   <button id="lobbyTeam" class="big alt" hidden data-en="🔁 Switch my team">🔁 تیمم رو عوض کن</button>
   <p class="tip" data-en="📍 Stand together, <b>all facing the same way</b> (e.g. down the street), phones in front of you.">📍 همه کنار هم وایسید، <b>رو به یه طرف</b> (مثلاً ته کوچه)، گوشی‌ها رو جلوتون بگیرید.</p>
