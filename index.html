@@ -11,8 +11,8 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Zombie Killer</title>
-  <script type="module" crossorigin src="./assets/index-CYgn8oxU.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CV_cbfx8.css">
+  <script type="module" crossorigin src="./assets/index-oaEYyqJG.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Bouz-WFD.css">
 </head>
 <body>
 <video id="cam" playsinline muted autoplay></video>
@@ -28,6 +28,7 @@
     <div class="stat"><span class="lbl" id="leftLbl" data-en="Zombies">زامبی</span><b id="left">0</b></div>
   </div>
   <div class="hp"><div id="hpBar"></div></div>
+  <div id="hpTxt" hidden></div>
   <div id="floorCal" hidden><i class="calRing"></i><div class="calBox"><b data-en="📏 Show me the floor">📏 کف زمین رو نشونم بده</b><p data-en="Put the ring on the spot where the floor meets the far wall (or the farthest free floor), then tap.">حلقه‌ی وسط رو بذار روی جایی که کف زمین به دیوار روبرو می‌رسه (یا دورترین جای خالی کف)، بعد بزن.</p><button id="calOk" data-en="✅ Here">✅ همین‌جاست</button><button id="calSame" class="ghost" hidden data-en="Same room as last time">مثل دفعه‌ی قبل</button><button id="calOut" class="ghost" data-en="🌳 I'm outside">🌳 بیرونم</button></div></div>
   <button id="gyroBtn" hidden data-en="📱 Phone motion is off — tap to turn it on">📱 حرکت گوشی خاموشه — بزن تا روشن بشه</button>
   <div id="lootPill"><span class="ic3" style="background-image:url(./ui/coin.webp)">💀</span><b id="lootN">۰</b></div>
@@ -195,7 +196,7 @@
   <button id="lobbyTeam" class="big alt" hidden data-en="🔁 Switch my team">🔁 تیمم رو عوض کن</button>
   <p class="tip" data-en="📍 Stand together, <b>all facing the same way</b> (e.g. down the street), phones in front of you.">📍 همه کنار هم وایسید، <b>رو به یه طرف</b> (مثلاً ته کوچه)، گوشی‌ها رو جلوتون بگیرید.</p>
   <p id="lobbyHunt" class="tip" hidden data-en="🗺️ GPS hunt: 50 zombie nests up to 3 km around you. Walk to a 💀 on the map and they come out. Only distances from your start point are shared, never your exact location.">🗺️ شکار با GPS: ۵۰ لانه‌ی زامبی تا ۳ کیلومتر دورتون. برو سمت 💀 روی نقشه تا بیرون بیان. فقط فاصله از نقطه‌ی شروع با دوستات به اشتراک گذاشته میشه، نه آدرس دقیقت.</p>
-  <p id="lobbyPvp" class="tip" hidden data-en="🎯 People vs people: stand at least 3 m apart and hold your phone up in front of you: whoever holds a phone up is a player. Aim at a friend and tap — the head counts more. When your health hits zero you are out. The last one standing wins.">🎯 جنگ آدم‌ها: حداقل ۳ متر از هم فاصله بگیرید و گوشی رو جلوتون بالا بگیرید؛ هر کی گوشی دستشه بازیکنه. دوستت رو نشونه بگیر و بزن — تیر به سر بیشتر حساب میشه. جونت صفر بشه حذف میشی. آخرین نفری که بمونه برنده‌ست.</p>
+  <p id="lobbyPvp" class="tip" hidden data-en="🎯 People vs people: stand at least 3 m apart and hold your phone up in front of you: whoever holds a phone up is a player. Aim at a friend and tap — the head counts more. Everyone can take about 35 hits; the more you are hurt, the weaker your own shots. When your health hits zero you are out. The last one standing wins.">🎯 جنگ آدم‌ها: حداقل ۳ متر از هم فاصله بگیرید و گوشی رو جلوتون بالا بگیرید؛ هر کی گوشی دستشه بازیکنه. دوستت رو نشونه بگیر و بزن — تیر به سر بیشتر حساب میشه. هر کی حدود ۳۵ تا تیر طاقت داره و هر چی کم‌جون‌تر بشه، تیر خودش هم ضعیف‌تر میشه. جونت صفر بشه حذف میشی. آخرین نفری که بمونه برنده‌ست.</p>
   <button id="lobbyStart" class="big" hidden data-en="▶ Start for everyone">▶ شروع برای همه</button>
   <p id="lobbyWait" class="small" hidden>منتظر میزبان… وقتی شروع کنه، بازی خودش شروع میشه.</p>
   <button id="lobbyLeave" class="link" data-en="Leave the room">خروج از اتاق</button>
