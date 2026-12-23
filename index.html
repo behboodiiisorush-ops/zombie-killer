@@ -11,8 +11,8 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Zombie Killer</title>
-  <script type="module" crossorigin src="./assets/index-BZcXr19o.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-116uRPsj.css">
+  <script type="module" crossorigin src="./assets/index-Dfl8NpsL.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-yEwu2MLe.css">
 </head>
 <body>
 <video id="cam" playsinline muted autoplay></video>
@@ -72,6 +72,7 @@
 <div id="hurt"></div>
 <div id="flash"></div>
 
+<div id="movedBox" class="movedbox" role="alertdialog" aria-labelledby="movedT" hidden><div><b id="movedT" data-en="Your save moved to another phone">ذخیره‌ات رفت روی یک گوشی دیگه</b><p data-en="Someone entered your save code on another phone. A save works on one phone only, so the coins, items and guns are there now. If that phone is yours, all is well. If not, write down this code and enter it in the store under New phone to bring them back:">کد ذخیره‌ات روی یک گوشی دیگه وارد شده. هر ذخیره فقط روی یک گوشی کار می‌کنه، پس سکه‌ها، آیتم‌ها و تفنگ‌ها الان اونجان. اگه گوشی خودته، همه‌چی درسته. اگه نه، این کد رو یادداشت کن و توی فروشگاه، بخش «گوشی جدید؟» بزن تا برگردن:</p><b id="movedCode" class="mvc" dir="ltr"></b><button id="movedOk" class="big" type="button" data-en="OK">باشه</button></div></div>
 <section id="menu" class="screen home liquid">
   <div class="hbg" aria-hidden="true"><img src="hero2.webp" alt=""></div>
   <header class="homebar">
@@ -256,7 +257,7 @@
   <p id="storeMsg" class="small" role="status"></p>
   <h3 class="sth" data-en="☁️ Online save">☁️ ذخیره‌ی آنلاین</h3>
   <div class="cloudbox">
-    <p class="small" data-en="Your coins, items, guns and outfits are saved online under your own save code. Keep it somewhere safe: with it you get everything back on a new phone. Do not give it to anyone.">سکه‌ها، آیتم‌ها، تفنگ‌ها و لباس‌هات با کد ذخیره‌ی خودت آنلاین ذخیره میشن. این کد رو یه جای امن یادداشت کن: با همین کد روی گوشی جدید همه‌چیز برمی‌گرده. به کسی نده.</p>
+    <p class="small" data-en="Your coins, items, guns and outfits are saved online under your own save code. Keep it somewhere safe: with it you get everything back on a new phone. A save works on one phone only: give the code to someone and your coins and guns move to their phone and leave yours.">سکه‌ها، آیتم‌ها، تفنگ‌ها و لباس‌هات با کد ذخیره‌ی خودت آنلاین ذخیره میشن. این کد رو یه جای امن یادداشت کن: با همین کد روی گوشی جدید همه‌چیز برمی‌گرده. هر ذخیره فقط روی یک گوشی کار می‌کنه: اگه کد رو به کسی بدی، سکه‌ها و تفنگ‌هات میره روی گوشی اون و از گوشی تو پاک میشه.</p>
     <div class="ccode"><b id="cloudCode" dir="ltr"></b><button id="cloudShow" type="button"></button><button id="cloudCopy" type="button" data-en="📋 Copy">📋 کپی</button></div>
     <p id="cloudSt" class="small dim" role="status"></p>
     <details id="cloudRestore"><summary data-en="New phone? Get your coins back">گوشی جدید؟ سکه‌هات رو برگردون</summary>
