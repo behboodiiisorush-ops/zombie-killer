@@ -11,8 +11,8 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Zombie Killer</title>
-  <script type="module" crossorigin src="./assets/index-p0mEL0Qr.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-Ut_PB0aP.css">
+  <script type="module" crossorigin src="./assets/index-Co8PWCk5.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DqmonxxC.css">
 </head>
 <body>
 <video id="cam" playsinline muted autoplay></video>
@@ -30,7 +30,7 @@
   <div class="hp"><div id="hpBar"></div></div>
   <div id="floorCal" hidden><i class="calRing"></i><div class="calBox"><b data-en="📏 Show me the floor">📏 کف زمین رو نشونم بده</b><p data-en="Put the ring on the spot where the floor meets the far wall (or the farthest free floor), then tap.">حلقه‌ی وسط رو بذار روی جایی که کف زمین به دیوار روبرو می‌رسه (یا دورترین جای خالی کف)، بعد بزن.</p><button id="calOk" data-en="✅ Here">✅ همین‌جاست</button><button id="calSame" class="ghost" hidden data-en="Same room as last time">مثل دفعه‌ی قبل</button><button id="calOut" class="ghost" data-en="🌳 I'm outside">🌳 بیرونم</button></div></div>
   <button id="gyroBtn" hidden data-en="📱 Phone motion is off — tap to turn it on">📱 حرکت گوشی خاموشه — بزن تا روشن بشه</button>
-  <div id="lootPill"><span>💀</span><b id="lootN">۰</b></div>
+  <div id="lootPill"><span class="ic3" style="background-image:url(./ui/coin.webp)">💀</span><b id="lootN">۰</b></div>
   <div id="combo"></div>
   <ol id="team" hidden></ol>
   <div id="xhair"><i></i><i></i><i></i><i></i><b></b></div>
@@ -74,22 +74,11 @@
 
 <div id="movedBox" class="movedbox" role="alertdialog" aria-labelledby="movedT" hidden><div><b id="movedT" data-en="Your save moved to another phone">ذخیره‌ات رفت روی یک گوشی دیگه</b><p data-en="Someone entered your save code on another phone. A save works on one phone only, so the coins, items and guns are there now. If that phone is yours, all is well. If not, write down this code and enter it in the store under New phone to bring them back:">کد ذخیره‌ات روی یک گوشی دیگه وارد شده. هر ذخیره فقط روی یک گوشی کار می‌کنه، پس سکه‌ها، آیتم‌ها و تفنگ‌ها الان اونجان. اگه گوشی خودته، همه‌چی درسته. اگه نه، این کد رو یادداشت کن و توی فروشگاه، بخش «گوشی جدید؟» بزن تا برگردن:</p><b id="movedCode" class="mvc" dir="ltr"></b><button id="movedOk" class="big" type="button" data-en="OK">باشه</button></div></div>
 <section id="menu" class="screen home liquid">
-  <div class="hbg" aria-hidden="true"><img src="hero2.webp" alt=""></div>
   <header class="homebar">
     <div id="myCard" class="mycard"></div>
     <div class="wallet glassy" title="سکه"><span aria-hidden="true">💀</span><b id="coinN">0</b></div>
     <button id="setBtn" class="orb" aria-label="تنظیمات" data-en-aria="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M21.5 12h-3M5.5 12h-3M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1M18.7 18.7l-2.1-2.1M7.4 7.4 5.3 5.3"/></svg></button>
   </header>
-  <div class="hero2">
-    <div class="titleblob liq red morph">
-      <h1 class="wordmark" data-en="ZOMBIE KILLER">زامبی‌کش</h1>
-      <p class="latin" data-en="">ZOMBIE KILLER</p>
-      <i class="beads" aria-hidden="true"></i>
-    </div>
-    <svg class="claw" viewBox="0 0 60 40" aria-hidden="true"><path d="M14 38 32 4M26 39 44 6M38 38 54 10"/></svg>
-    <span class="drop d1" aria-hidden="true"></span><span class="drop d2" aria-hidden="true"></span><span class="drop d3" aria-hidden="true"></span>
-  </div>
-  <p class="pill glassy tagl" data-en="Get past the fear, stay alive, wipe out the zombies!">از ترس رد شو، زنده بمون، زامبی‌ها رو نابود کن!</p>
   <p class="pill glassy scorepill"><span aria-hidden="true">👑</span><span data-en="Your best:">بهترین امتیازت:</span> <b id="best">0</b></p>
   <div class="loadwrap"><div class="loadbar"><div id="loadFill"></div></div><p id="loadTxt" class="small" data-en="Getting the zombies ready…">در حال آماده‌سازی زامبی‌ها…</p></div>
   <p id="kingLine" class="king" hidden></p>
@@ -111,8 +100,6 @@
     <label><input type="radio" name="pmode" value="still" checked><span>still</span></label>
     <label><input type="radio" name="pmode" value="spin"><span>spin</span></label>
   </div>
-  <div class="handrow glassrow"><span data-en="✋ Which hand do you play with?">✋ با کدوم دست بازی می‌کنی؟</span>
-    <button id="handL" type="button" aria-pressed="false" data-en="Left">چپ</button><button id="handR" type="button" aria-pressed="true" data-en="Right">راست</button></div>
   <input type="checkbox" id="useAR" checked hidden>
   <div class="places" id="places" role="radiogroup" aria-label="کجا بازی می‌کنی؟" data-en-aria="Where do you play?">
     <button type="button" role="radio" aria-checked="false" data-place="ar"><i class="cam"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg></i><b data-en="My own room">اتاق خودم</b></button><button type="button" role="radio" aria-checked="false" data-place="city"><i style="background-image:url(places/city_t.webp)"></i><b data-en="City at night">خیابون شب</b></button><button type="button" role="radio" aria-checked="false" data-place="ruins"><i style="background-image:url(places/ruins_t.webp)"></i><b data-en="Ruins">خرابه</b></button><button type="button" role="radio" aria-checked="false" data-place="garage"><i style="background-image:url(places/garage_t.webp)"></i><b data-en="Car park">پارکینگ</b></button><button type="button" role="radio" aria-checked="false" data-place="road"><i style="background-image:url(places/road_t.webp)"></i><b data-en="Highway">اتوبان</b></button>
@@ -140,13 +127,27 @@
   <p id="nickNote" class="small dim" data-en="Without a nickname your record is not saved.">بدون اسم مستعار رکوردت ثبت نمیشه.</p>
   <p class="small"><span id="titleLine"></span></p>
   <div class="lang" role="group" aria-label="Language / زبان"><button type="button" data-lang="fa">فارسی</button><button type="button" data-lang="en">English</button></div>
+  <div class="handrow glassrow"><span data-en="Which hand do you play with?">با کدوم دست بازی می‌کنی؟</span>
+    <button id="handL" type="button" aria-pressed="false" data-en="Left">چپ</button><button id="handR" type="button" aria-pressed="true" data-en="Right">راست</button></div>
+  <h3 class="sth" data-en="Online save">ذخیره‌ی آنلاین</h3>
+  <div class="cloudbox">
+    <p class="small" data-en="Your coins, items, guns and outfits are saved online under your own save code. Keep it somewhere safe: with it you get everything back on a new phone. A save works on one phone only: give the code to someone and your coins and guns move to their phone and leave yours.">سکه‌ها، آیتم‌ها، تفنگ‌ها و لباس‌هات با کد ذخیره‌ی خودت آنلاین ذخیره میشن. این کد رو یه جای امن یادداشت کن: با همین کد روی گوشی جدید همه‌چیز برمی‌گرده. هر ذخیره فقط روی یک گوشی کار می‌کنه: اگه کد رو به کسی بدی، سکه‌ها و تفنگ‌هات میره روی گوشی اون و از گوشی تو پاک میشه.</p>
+    <div class="ccode"><b id="cloudCode" dir="ltr"></b><button id="cloudShow" type="button"></button><button id="cloudCopy" type="button" data-en="Copy">کپی</button></div>
+    <p id="cloudSt" class="small dim" role="status"></p>
+    <details id="cloudRestore"><summary data-en="New phone? Get your coins back">گوشی جدید؟ سکه‌هات رو برگردون</summary>
+      <input id="cloudIn" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX">
+      <button id="cloudLoad" class="big alt" type="button" data-en="Find my save">پیدا کردن ذخیره‌ام</button>
+      <p id="cloudMsg" class="small" role="status"></p>
+      <button id="cloudYes" class="big" type="button" hidden></button>
+    </details>
+  </div>
   <p class="help small" data-en="Tap = shoot · hold with the rifle = full auto · ⟳ = reload · 1–8 = switch gun · 🔭 = sniper scope · 🌙 = night vision">لمس صفحه = شلیک · نگه داشتن با تفنگ خودکار = رگبار · ⟳ = خشاب · ۱ تا ۸ = عوض کردن اسلحه · 🔭 = دوربین اسنایپر · 🌙 = دید در شب</p>
   <p class="small"><a href="privacy.html" class="plink" data-en="Privacy">حریم خصوصی</a> · <a href="credits.html" class="plink" data-en="3D model credits">سازنده‌های مدل‌ها</a></p>
   <button id="setBack" class="big" data-en="Done">تموم</button>
 </section>
 
 <section id="mp" class="screen" hidden>
-  <h2 data-en="👥 Multiplayer">👥 بازی چند نفره</h2>
+  <h2 data-en="Multiplayer">بازی چند نفره</h2>
   <p class="small" data-en="Everyone should be together in an open space (street, yard, park) with mobile internet on.">همه باید توی یه جای باز (کوچه، حیاط، پارک) کنار هم باشن و اینترنت گوشی روشن باشه.</p>
   <label class="field"><span data-en="Your name">اسمت</span><input id="mpName" maxlength="12" autocomplete="nickname" placeholder="مثلاً آرین" data-en-ph="e.g. Alex"></label>
   <label class="toggle hunt"><input type="checkbox" id="mpHunt"> <span data-en="🗺️ GPS hunt in the whole city — zombie nests all over town; everyone walks wherever they like and kills them">🗺️ شکار با GPS در کل شهر — لانه‌های زامبی همه جای شهرن؛ هر کس هر جا خواست میره و می‌کشه</span></label>
@@ -200,7 +201,7 @@
 </section>
 
 <section id="board" class="screen" hidden>
-  <h2 data-en="🏆 World records">🏆 جدول رکوردها</h2>
+  <h2 data-en="World records">جدول رکوردها</h2>
   <p class="small dim" data-en="👑 king · 🥈 silver · 🥉 bronze — one record per phone, only its best score">👑 پادشاه · 🥈 نقره · 🥉 برنز — هر گوشی یک رکورد، فقط بالاترین امتیازش</p>
   <ol id="boardList" aria-live="polite"></ol>
   <p id="boardMsg" class="small"></p>
@@ -209,21 +210,21 @@
 
 <section id="pass" class="screen passs" hidden>
   <div class="phead">
-    <button id="passBack" class="pback" aria-label="برگشت" data-en-aria="Back">‹</button>
+    <button id="passBack" class="pback" aria-label="برگشت" data-en-aria="Back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="ptitle"><small id="seasonName"></small><h2 data-en="ZOMBIE PASS">پاس زامبی‌کش</h2></div>
     <button id="claimAll" class="claim" data-en="CLAIM ALL">دریافت همه</button>
   </div>
   <div class="pxp"><b id="pTier"></b><div class="bar"><i id="pBar"></i></div><span id="pXp"></span></div>
   <div class="ptrack">
-    <div class="plabels"><div class="lf">🆓<small data-en="FREE">رایگان</small></div><div class="le">👑<small data-en="ELITE">ویژه</small></div></div>
+    <div class="plabels"><div class="lf"><small data-en="FREE">رایگان</small></div><div class="le"><small data-en="ELITE">ویژه</small></div></div>
     <div id="pScroll" class="pscroll"></div>
   </div>
-  <button id="eliteBtn" class="big gold" data-en="👑 Unlock Elite — coming soon in the Google Play app">👑 باز کردن ردیف ویژه — به‌زودی در اپ Google Play</button>
+  <button id="eliteBtn" class="big gold" data-en="Unlock Elite, coming soon in the Google Play app">باز کردن ردیف ویژه، به‌زودی در اپ Google Play</button>
   <p id="passMsg" class="small" role="status"></p>
 </section>
 
 <section id="armory" class="screen" hidden>
-  <h2 data-en="🔫 Armory">🔫 اسلحه‌خانه</h2>
+  <h2 data-en="Armory">اسلحه‌خانه</h2>
   <p class="coins">💀 <b id="coinN2">0</b></p>
   <div id="armTabs" class="armtabs" role="tablist"></div>
   <div id="armPrev" class="armprev"></div>
@@ -235,44 +236,27 @@
 </section>
 
 <section id="store" class="screen" hidden>
-  <h2 data-en="🛒 Store">🛒 فروشگاه</h2>
+  <h2 data-en="Store">فروشگاه</h2>
   <p class="coins">💀 <b id="coinN3">0</b></p>
-  <div id="offer" class="offer"></div>
-  <h3 class="sth" data-en="🎡 Free prize wheel">🎡 گردونه‌ی جایزه‌ی رایگان</h3>
-  <div class="wheelbox"><div class="wpin"></div><canvas id="wheel" width="560" height="560"></canvas></div>
-  <button id="spinBtn" class="big" data-en="🎡 Spin — free">🎡 بچرخون — رایگان</button>
-  <button id="spinAd" class="big adbtn" hidden data-en="📺 Watch an ad — spin again">📺 تبلیغ ببین — یه بار دیگه بچرخون</button>
-  <p id="spinMsg" class="small" role="status"></p>
-  <p id="spinOdds" class="small dim"></p>
-  <h3 class="sth" data-en="🔫 Special guns">🔫 تفنگ‌های ویژه</h3>
-  <div id="sguns" class="sguns"></div>
-  <h3 class="sth" data-en="🎒 Items for your next game">🎒 آیتم‌ها برای بازی بعدی</h3>
-  <div id="items" class="items"></div>
-  <h3 class="sth" data-en="👕 Outfits — free">👕 لباس‌ها — رایگان</h3>
-  <div class="outprev"><img id="outPrev" alt=""></div>
-  <div id="outfits" class="outfits"></div>
-  <h3 class="sth" data-en="💀 Skull coin packs">💀 بسته‌های سکه</h3>
-  <div id="noAdsCard" class="noads"></div>
-  <div id="packs" class="packs"></div>
-  <p id="storeMsg" class="small" role="status"></p>
-  <h3 class="sth" data-en="☁️ Online save">☁️ ذخیره‌ی آنلاین</h3>
-  <div class="cloudbox">
-    <p class="small" data-en="Your coins, items, guns and outfits are saved online under your own save code. Keep it somewhere safe: with it you get everything back on a new phone. A save works on one phone only: give the code to someone and your coins and guns move to their phone and leave yours.">سکه‌ها، آیتم‌ها، تفنگ‌ها و لباس‌هات با کد ذخیره‌ی خودت آنلاین ذخیره میشن. این کد رو یه جای امن یادداشت کن: با همین کد روی گوشی جدید همه‌چیز برمی‌گرده. هر ذخیره فقط روی یک گوشی کار می‌کنه: اگه کد رو به کسی بدی، سکه‌ها و تفنگ‌هات میره روی گوشی اون و از گوشی تو پاک میشه.</p>
-    <div class="ccode"><b id="cloudCode" dir="ltr"></b><button id="cloudShow" type="button"></button><button id="cloudCopy" type="button" data-en="📋 Copy">📋 کپی</button></div>
-    <p id="cloudSt" class="small dim" role="status"></p>
-    <details id="cloudRestore"><summary data-en="New phone? Get your coins back">گوشی جدید؟ سکه‌هات رو برگردون</summary>
-      <input id="cloudIn" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX">
-      <button id="cloudLoad" class="big alt" type="button" data-en="☁️ Find my save">☁️ پیدا کردن ذخیره‌ام</button>
-      <p id="cloudMsg" class="small" role="status"></p>
-      <button id="cloudYes" class="big" type="button" hidden></button>
-    </details>
+  <div id="stTabs" class="stTabs" role="tablist"></div>
+  <div class="stp" data-t="wheel">
+    <div class="wheelbox"><div class="wpin"></div><canvas id="wheel" width="560" height="560"></canvas></div>
+    <button id="spinBtn" class="big" data-en="Spin for free">رایگان بچرخون</button>
+    <button id="spinAd" class="big adbtn" hidden data-en="Watch an ad and spin again">تبلیغ ببین و یه بار دیگه بچرخون</button>
+    <p id="spinMsg" class="small" role="status"></p>
+    <p id="spinOdds" class="small dim"></p>
   </div>
+  <div class="stp" data-t="guns" hidden><div id="sguns" class="sguns"></div></div>
+  <div class="stp" data-t="items" hidden><p class="small" data-en="Used by itself in your next game.">توی بازی بعدی خودش استفاده میشه.</p><div id="items" class="items"></div></div>
+  <div class="stp" data-t="outfits" hidden><div class="outprev"><img id="outPrev" alt=""></div><div id="outfits" class="outfits"></div></div>
+  <div class="stp" data-t="coins" hidden><div id="offer" class="offer"></div><div id="packs" class="packs"></div><div id="noAdsCard" class="noads"></div></div>
+  <p id="storeMsg" class="small" role="status"></p>
   <p class="small dim" data-en="Paying with money opens in the Google Play app version. The wheel is always free. Games played with a special gun or an item are not posted to the world records, so they stay fair.">پرداخت با پول توی نسخه‌ی اپ Google Play فعال میشه. گردونه همیشه رایگانه. بازی‌هایی که با تفنگ ویژه یا آیتم انجام بشن توی رکوردهای دنیا ثبت نمیشن تا جدول منصفانه بمونه.</p>
   <button id="storeBack" class="big" data-en="← Back">← برگشت</button>
 </section>
 
 <section id="ranks" class="screen" hidden>
-  <h2 data-en="🎖 Ranks">🎖 درجه‌ها</h2>
+  <h2 data-en="Ranks">درجه‌ها</h2>
   <p id="rkKills" class="coins"></p>
   <div id="rkTabs" class="armtabs"><button data-t="ladder" data-en="Rank ladder">پله‌ی درجه‌ها</button><button data-t="cards" data-en="Name cards">کارت اسم</button></div>
   <div id="rkBody" class="rkbody"></div>
