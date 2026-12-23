@@ -11,8 +11,8 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-180.png">
 <title>AR Multiplayer</title>
-  <script type="module" crossorigin src="./assets/index-uq-tFdKV.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BF1Dsplc.css">
+  <script type="module" crossorigin src="./assets/index-B-dbnVYX.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DfenS1fO.css">
 </head>
 <body>
 <video id="cam" playsinline muted autoplay></video>
@@ -73,6 +73,7 @@
 <div id="hurt"></div>
 <div id="flash"></div>
 
+<div id="who" class="movedbox who" role="dialog" aria-modal="true" aria-labelledby="whoT" hidden><div><b id="whoT"></b><p id="whoN" role="status"></p><div id="whoMain"><button id="whoBlock" class="big" type="button"></button><button id="whoReport" class="big alt" type="button" data-en="🚩 Report">🚩 گزارش</button><div id="whoWhy" hidden></div><button id="whoClose" class="big alt" type="button" data-en="Close">بستن</button></div></div></div>
 <div id="movedBox" class="movedbox" role="alertdialog" aria-labelledby="movedT" hidden><div><b id="movedT" data-en="Your save moved to another phone">ذخیره‌ات رفت روی یک گوشی دیگه</b><p data-en="Someone entered your save code on another phone. A save works on one phone only, so the coins, items and guns are there now. If that phone is yours, all is well. If not, write down this code and enter it in the store under New phone to bring them back:">کد ذخیره‌ات روی یک گوشی دیگه وارد شده. هر ذخیره فقط روی یک گوشی کار می‌کنه، پس سکه‌ها، آیتم‌ها و تفنگ‌ها الان اونجان. اگه گوشی خودته، همه‌چی درسته. اگه نه، این کد رو یادداشت کن و توی فروشگاه، بخش «گوشی جدید؟» بزن تا برگردن:</p><b id="movedCode" class="mvc" dir="ltr"></b><button id="movedOk" class="big" type="button" data-en="OK">باشه</button></div></div>
 <section id="menu" class="screen home liquid">
   <header class="homebar">
@@ -149,13 +150,14 @@
       <button id="cloudYes" class="big" type="button" hidden></button>
     </details>
   </div>
+  <div id="blockBox" hidden><h3 class="sth" data-en="Blocked players">بازیکن‌های مسدود</h3><div id="blockList" class="setlist"></div></div>
   <h3 class="sth" data-en="About us">درباره‌ی ما</h3>
   <div class="cloudbox about">
     <p class="small" data-en="We are a team of two who love games, new ideas and surprises. We make AR Multiplayer ourselves, step by step, and add something new to it all the time.">ما یه گروه دو نفره‌ایم که عاشق بازی، ایده‌های تازه و شگفتی‌های جدیدیم. بازی AR Multiplayer رو خودمون قدم‌به‌قدم می‌سازیم و مدام چیزهای تازه بهش اضافه می‌کنیم.</p>
     <p class="small" data-en="Our YouTube channel has the same name, «Agetobudi». Follow us there for our films and what comes next.">کانال یوتیوبمون هم به همین اسمه: «اگه تو بودی» (Agetobudi). ما رو اون‌جا دنبال کنید تا فیلم‌ها و خبرهای تازه رو ببینید.</p>
     <p class="small" data-en="An idea, a wish or a problem? We would love to hear it.">نظر، پیشنهاد یا مشکلی دارید؟ خوشحال میشیم با ما در میون بذارید.</p>
     <div class="ablinks">
-      <a href="mailto:behboodiagebudi@gmail.com?subject=Zombie%20Killer" data-en="✉️ Email us">✉️ ایمیل به ما</a>
+      <a href="mailto:behboodiagebudi@gmail.com?subject=AR%20Multiplayer" data-en="✉️ Email us">✉️ ایمیل به ما</a>
       <a href="https://www.youtube.com/@agetobudi1" target="_blank" rel="noopener noreferrer" data-en="▶️ Our YouTube">▶️ کانال یوتیوب</a>
     </div>
     <p class="small abmail" dir="ltr">behboodiagebudi@gmail.com</p>
@@ -241,10 +243,10 @@
   </div>
   <div class="pxp"><b id="pTier"></b><div class="bar"><i id="pBar"></i></div><span id="pXp"></span></div>
   <div class="ptrack">
-    <div class="plabels"><div class="lf"><small data-en="FREE">رایگان</small></div><div class="le"><small data-en="ELITE">ویژه</small></div></div>
+    <div class="plabels"><div class="lf"><small data-en="FREE">رایگان</small></div><div class="le sell"><small data-en="ELITE">ویژه</small></div></div>
     <div id="pScroll" class="pscroll"></div>
   </div>
-  <button id="eliteBtn" class="big gold" data-en="Unlock Elite, coming soon in the Google Play app">باز کردن ردیف ویژه، به‌زودی در اپ Google Play</button>
+  <button id="eliteBtn" class="big gold sell" data-en="Unlock Elite, coming soon in the Google Play app">باز کردن ردیف ویژه، به‌زودی در اپ Google Play</button>
   <p id="passMsg" class="small" role="status"></p>
 </section>
 
@@ -277,7 +279,8 @@
   <div class="stp" data-t="outfits" hidden><div class="outprev"><img id="outPrev" alt=""></div><div id="outfits" class="outfits"></div></div>
   <div class="stp" data-t="coins" hidden><div id="offer" class="offer"></div><div id="packs" class="packs"></div><div id="noAdsCard" class="noads"></div></div>
   <p id="storeMsg" class="small" role="status"></p>
-  <p class="small dim" data-en="Paying with money opens in the Google Play app version. The wheel is always free. Games played with a special gun or an item are not posted to the world records, so they stay fair.">پرداخت با پول توی نسخه‌ی اپ Google Play فعال میشه. گردونه همیشه رایگانه. بازی‌هایی که با تفنگ ویژه یا آیتم انجام بشن توی رکوردهای دنیا ثبت نمیشن تا جدول منصفانه بمونه.</p>
+  <p class="small dim sell paysoon" data-en="Paying with money opens in the Google Play app version.">پرداخت با پول توی نسخه‌ی اپ Google Play فعال میشه.</p>
+  <p class="small dim" data-en="The wheel is always free. Games played with a special gun or an item are not posted to the world records, so they stay fair.">گردونه همیشه رایگانه. بازی‌هایی که با تفنگ ویژه یا آیتم انجام بشن توی رکوردهای دنیا ثبت نمیشن تا جدول منصفانه بمونه.</p>
   <button id="storeBack" class="big" data-en="← Back">← برگشت</button>
 </section>
 
@@ -308,6 +311,7 @@
       <button id="pmSnd" type="button" role="switch"><span data-en="All sounds">همه‌ی صداها</span><b></b></button>
       <button id="pmVib" type="button" role="switch"><span data-en="Vibration">ویبره</span><b></b></button>
     </div>
+    <div id="pmPeople" class="setlist" hidden></div>
     <button id="quit" class="big alt pmout">خروج از بازی</button>
   </div>
   <div id="pmAsk" class="pm" hidden>
